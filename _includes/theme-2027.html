@@ -128,4 +128,13 @@ div[style*="e8dff5"] .section--carousel .title{color:#fff!important}
 #testimonials-carousel-quotes .owl-item:nth-child(even) blockquote{border-color:rgba(240,207,90,.6)}
 #testimonials-carousel-quotes .owl-item:nth-child(even) .arrow{border-top-color:rgba(240,207,90,.28)}
 #testimonials-carousel-quotes .owl-dot span{background:#fff}
+.section.section--carousel:has(#testimonials-carousel-quotes){background:#3a1366!important;margin:0!important;max-width:none!important;width:100%!important}
+div:has(> .section--carousel #testimonials-carousel-quotes){background:#3a1366!important;padding-top:0!important}
+div:has(> .section--carousel #testimonials-carousel-quotes)+.sw-sep{background:#3a1366!important}
+.section--carousel:has(#testimonials-carousel-quotes) .title{color:#fff!important}
+.sw-sep:has(+ div > .section--carousel) .s1 use{fill:#6a3aa8!important}
+.sw-sep:has(+ div > .section--carousel) .s2 use{fill:#4e2285!important}
+.sw-sep:has(+ div > .section--carousel) .s3 use{fill:#3a1366!important}
+#testimonials-carousel-quotes .owl-item{display:flex}
+#testimonials-carousel-quotes .testimonial-item{width:100%}
 </style>
