@@ -77,6 +77,13 @@ image: assets/images/venue-background-Altis.jpg
 #cft,.section--carousel,.gallery-strip,.section.contact{overflow:hidden!important}
 </style>
 {% include cover.html %}
+<style>
+    .ec-sponsor-cta{position:relative;z-index:7;text-align:center;padding:0 20px;margin:-70px 0 0}
+    .ec-sponsor-cta a{display:inline-flex;align-items:center;justify-content:center;box-sizing:border-box;width:min(100%,420px);height:clamp(54px,8vw,62px);border-radius:14px;background:#e84f8b;color:#fff;font-family:Montserrat,sans-serif;font-weight:800;font-size:clamp(16px,3.4vw,20px);letter-spacing:.04em;text-transform:uppercase;text-decoration:none;transition:background .2s,color .2s}
+    .ec-sponsor-cta a:hover{background:#fff;color:#e84f8b}
+    @media (min-width:1200px) and (orientation:landscape){.ec-sponsor-cta{margin:0;padding:28px 20px 8px;background:#7841ae}}
+</style>
+<div class="ec-sponsor-cta"><a class="page-scroll" href="#sponsorship">Become a Sponsor</a></div>
 <!-- end of cover -->
 <!-- start of coundown block -->
 {% if site.data.settings.homepage_settings.countdown.show %} {% include
