@@ -53,5 +53,6 @@
   link: "newsletter"
 - name: Become a Sponsor
   link: "sponsorship"
+  button: true
 #- name: Contact
 #  link: "contact"
