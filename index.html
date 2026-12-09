@@ -78,12 +78,14 @@ image: assets/images/venue-background-Altis.jpg
 </style>
 {% include cover.html %}
 <style>
-    .ec-sponsor-cta{position:relative;z-index:7;text-align:center;padding:0 20px;margin:-70px 0 0}
-    .ec-sponsor-cta a{display:inline-flex;align-items:center;justify-content:center;box-sizing:border-box;width:min(100%,420px);height:clamp(54px,8vw,62px);border-radius:14px;background:#e84f8b;color:#fff;font-family:Montserrat,sans-serif;font-weight:800;font-size:clamp(16px,3.4vw,20px);letter-spacing:.04em;text-transform:uppercase;text-decoration:none;transition:background .2s,color .2s}
-    .ec-sponsor-cta a:hover{background:#fff;color:#e84f8b}
-    @media (min-width:1200px) and (orientation:landscape){.ec-sponsor-cta{margin:0;padding:28px 20px 8px;background:#7841ae}}
+    .ec-sponsor-cta{position:relative;z-index:7;text-align:center;padding:0 20px 28px;margin:-70px 0 0;background:linear-gradient(to bottom,transparent 70px,#7841ae 70px)}
+    .ec-sponsor-cta a.ec-sponsor-btn{display:inline-flex;align-items:center;justify-content:center;box-sizing:border-box;width:min(100%,420px);height:clamp(54px,8vw,62px);border-radius:14px;background:#e84f8b;color:#fff;font-family:Montserrat,sans-serif;font-weight:800;font-size:clamp(16px,3.4vw,20px);letter-spacing:.04em;text-transform:uppercase;text-decoration:none;transition:background .2s,color .2s}
+    .ec-sponsor-cta a.ec-sponsor-btn:hover{background:#fff;color:#e84f8b}
+    .ec-sponsor-cta p{margin:14px auto 0;max-width:34em;color:#fff;font-family:Montserrat,sans-serif;font-size:clamp(14px,3.1vw,16px);line-height:1.5}
+    .ec-sponsor-cta p a{color:#f0cf5a;font-weight:700;text-decoration:none}
+    @media (min-width:1200px) and (orientation:landscape){.ec-sponsor-cta{margin:0;padding:28px 20px 32px;background:#7841ae}}
 </style>
-<div class="ec-sponsor-cta"><a class="page-scroll" href="#sponsorship">Become a Sponsor</a></div>
+<div class="ec-sponsor-cta"><a class="page-scroll ec-sponsor-btn" href="#sponsorship">Become a Sponsor</a><p>Interested in sponsoring ElixirConf EU 2027? Contact <a href="mailto:info@codesync.global">info@codesync.global</a> to receive the prospectus.</p></div>
 <!-- end of cover -->
 <!-- start of coundown block -->
 {% if site.data.settings.homepage_settings.countdown.show %} {% include
