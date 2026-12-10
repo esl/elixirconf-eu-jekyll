@@ -49,8 +49,8 @@
 #  external: true
 #- name: Sponsors
 #  link: "sponsors"
-- name: Newsletter
-  link: "newsletter"
+- name: Waiting list 2027
+  link: "waiting-list"
 - name: Become a Sponsor
   link: "sponsorship"
   button: true
