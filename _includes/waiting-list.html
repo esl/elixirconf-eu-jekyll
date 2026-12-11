@@ -1,9 +1,21 @@
+<style>
+#waiting-list .wl-tix{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;max-width:560px!important;margin:10px auto 26px!important;padding:0 10px}
+#waiting-list .wl-tix i{display:block;width:50px;height:32px;border-radius:6px;background:#f0cf5a;animation:wlgone 6s infinite;-webkit-mask:radial-gradient(circle 5px at 0 50%,transparent 4.5px,#000 5px) left/51% 100% no-repeat,radial-gradient(circle 5px at 100% 50%,transparent 4.5px,#000 5px) right/51% 100% no-repeat;mask:radial-gradient(circle 5px at 0 50%,transparent 4.5px,#000 5px) left/51% 100% no-repeat,radial-gradient(circle 5px at 100% 50%,transparent 4.5px,#000 5px) right/51% 100% no-repeat}
+#waiting-list .wl-tix i:nth-child(3n){animation-delay:1.2s}#waiting-list .wl-tix i:nth-child(4n){animation-delay:2.4s}#waiting-list .wl-tix i:nth-child(5n){animation-delay:3.4s}#waiting-list .wl-tix i:nth-child(7n){animation-delay:4.4s}
+@keyframes wlgone{0%,40%{opacity:1;transform:none}55%,82%{opacity:.16;transform:scale(.9)}96%,100%{opacity:1;transform:none}}
+#waiting-list p.wl-lead{font-size:20px;font-weight:800;line-height:1.35;margin:0 auto 12px!important;max-width:560px!important;padding:0 12px;text-align:center}
+#waiting-list p.wl-lead b{color:#f0cf5a}
+#waiting-list p.wl-fine{font-size:14px;line-height:1.5;opacity:.92;margin:0 auto 26px!important;max-width:560px!important;padding:0 12px;text-align:center}
+@media(max-width:480px){#waiting-list .wl-tix{gap:8px}#waiting-list .wl-tix i{width:42px;height:28px}#waiting-list p.wl-lead{font-size:18px}}
+@media(prefers-reduced-motion:reduce){#waiting-list .wl-tix i{animation:none}}
+</style>
 <div class="section newsletter" id="waiting-list">
     <h2 class="title">WAITING LIST 2027</h2>
     <hr />
-    <p class="section-text mb-3">
-        Ticket sales for ElixirConf EU 2027 are not open yet. Join the waiting list to get exclusive access to <strong>Super Early Bird</strong> tickets: our lowest possible price, offered only to people on this list and available while stocks last. In past years they sold out within 2 to 12 hours.
-    </p>
+    <p class="section-text mb-3">Ticket sales for ElixirConf EU 2027 are not open yet</p>
+    <div class="wl-tix" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+    <p class="wl-lead">Limited number of places<br><b>Sign up to get the cheapest ticket</b></p>
+    <p class="wl-fine">Super Early Bird tickets are our lowest possible price, offered only to people on this list. In past years they sold out within 2 to 12 hours.</p>
     <div class="form-container">
         <getresponse-form
             form-id="9f6c200e-7695-46a0-a761-354a8d90f69f"
