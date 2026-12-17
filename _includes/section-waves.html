@@ -34,7 +34,7 @@ function css(c) { return 'rgb(' + c[0] + ',' + c[1] + ',' + c[2] + ')'; }
 function dist(a, b) { return Math.abs(a[0] - b[0]) + Math.abs(a[1] - b[1]) + Math.abs(a[2] - b[2]); }
 function lum(c) { return (c[0] * 299 + c[1] * 587 + c[2] * 114) / 1000; }
 var VIOLET = [152, 120, 193], LAVENDER = [193, 167, 232];
-var sel = '#cover, .banner-1, .banner-2, .section, section#convince, #footer';
+var sel = '#cover, .ec-sponsor-cta, .banner-1, .banner-2, .section, section#convince, #footer';
 var els = Array.prototype.slice.call(document.querySelectorAll(sel)).filter(function (e) {
 return !e.parentElement.closest(sel) && e.offsetHeight > 0;
 }).map(function (e) { return e.classList.contains('section--carousel') ? e.parentElement : e; });
