@@ -36,7 +36,7 @@ function closeIex(){if(T)T.classList.remove('on')}
 var L={
 'ElixirConf.when()':'"22-23 April 2027 (training day: 21 April)"',
 'ElixirConf.where()':'"Lisbon, Portugal &amp; Virtual"',
-'ElixirConf.cft()':'{:ok, "<a href="https://sessionize.com/elixirconf-eu-2027/" target="_blank" rel="noopener">Call for Talks is open</a>"}',
+'ElixirConf.cft()':'{:ok, "<a href="#waiting-list">Call for Talks is closed. Join the waiting list</a>"}',
 'ElixirConf.tickets()':'{:ok, "<a href="#waiting-list">Join the Super Early Bird waiting list</a>"}',
 'ElixirConf.sponsors()':'{:ok, "<a href="#sponsors">Meet the sponsors</a>"}'};
 function run(raw){
@@ -86,7 +86,7 @@ Layout: composition scaled by --u (fits width and height, so wide screens are ca
 #cover.c27 .hlogo img{display:block;width:100%;height:auto}
 #cover.c27 .hcall{position:absolute;left:0;right:0;top:58.4%;margin:0;color:#fff;font-weight:700;font-size:calc(1.35 * var(--u));line-height:1.3;z-index:4}
 #cover.c27 a.hb1,#cover.c27 a.hb2{position:absolute;left:50%;transform:translateX(-50%);box-sizing:border-box;display:flex;align-items:center;justify-content:center;width:calc(29.49 * var(--u));text-decoration:none;text-transform:uppercase;border-radius:calc(1.04 * var(--u));z-index:6;font-family:Montserrat,sans-serif;letter-spacing:.01em;transition:background .2s,color .2s}
-#cover.c27 a.hb1{top:63.9%;height:calc(5.36 * var(--u));background:#f0cf5a;color:#fff;font-weight:800;font-size:calc(2.36 * var(--u))}
+#cover.c27 a.hb1{top:63.9%;height:calc(5.36 * var(--u));background:#f0cf5a;color:#fff;font-weight:800;font-size:calc(1.6 * var(--u))}
 #cover.c27 a.hb1:hover{background:#fff;color:#5a3181}
 #cover.c27 a.hb2{top:83.4%;left:73.7%;transform:none;width:calc(18.5 * var(--u));height:calc(5.8 * var(--u));justify-content:flex-start;text-align:left;padding:0 calc(1.7 * var(--u));line-height:1.15;border:calc(.15 * var(--u)) solid #f0cf5a;color:#f0cf5a;font-weight:400;font-size:calc(1.67 * var(--u))}
 #cover.c27 a.hb2:hover{background:#f0cf5a;color:#4d1484}
@@ -119,12 +119,12 @@ Layout: composition scaled by --u (fits width and height, so wide screens are ca
 #cover.c27 .hlogo{width:min(92%,620px)}
 #cover.c27 .hcall{font-size:clamp(16px,3.4vw,22px);margin-top:6px}
 #cover.c27 a.hb1,#cover.c27 a.hb2{width:min(100%,420px);border-radius:14px}
-#cover.c27 a.hb1{height:clamp(56px,9vw,72px);font-size:clamp(20px,4.4vw,28px)}
+#cover.c27 a.hb1{height:clamp(56px,9vw,72px);font-size:clamp(17px,3.9vw,24px)}
 #cover.c27 a.hb2{height:clamp(50px,8vw,62px);font-size:clamp(15px,3.2vw,20px);border-width:2px;justify-content:center;text-align:center;padding:0}
 #cover.c27 .hstat{width:min(100%,640px);max-width:none;text-align:center;font-size:clamp(14px,3.1vw,18px);line-height:1.55}
 #cover.c27 .hstat br{display:none}
 }
-@media (max-width:380px){#cover.c27{padding:92px 14px 110px;gap:14px}#cover.c27 a.hb1{font-size:19px}}
+@media (max-width:380px){#cover.c27{padding:92px 14px 110px;gap:14px}#cover.c27 a.hb1{font-size:16px}}
 #cover.c27 .hlogo .ecd{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none}
 #cover.c27 .ecd-w{transform:translateY(var(--y0));animation:ecdfill 2.4s cubic-bezier(.35,.1,.25,1) forwards}
 #cover.c27 .ecd-wave{animation:ecdwave .9s linear 3}
@@ -182,9 +182,8 @@ Layout: composition scaled by --u (fits width and height, so wide screens are ca
 <li class="tk tk-t"><span class="tk-d"><b>21</b><i>APR 2027</i></span><span class="tk-l"><em>Training</em><small>Full-day workshops</small></span></li>
 <li class="tk tk-c"><span class="tk-d"><b>22–23</b><i>APR 2027</i></span><span class="tk-l"><em>Conference</em><small>Lisbon &amp; Virtual<span class="tk-cd"></span></small></span></li>
 </ul>
-<p class="hcall">Call for Talks is open until 15 December!</p>
-<a class="hb1" href="https://sessionize.com/elixirconf-eu-2027/">Submit a talk</a>
-<a class="hb2" href="#waiting-list">Join the waiting list</a>
+<p class="hcall">Super Early Bird tickets drop soon, exclusive to the waiting list!</p>
+<a class="hb1" href="#waiting-list">Join the waiting list</a>
 <p class="hstat"><span class="y">Ticket sales are not open yet.</span> Join the ElixirConf EU waiting list to be the first to know,<br> and follow us on <a href="https://www.linkedin.com/company/elixirconf" target="_blank" rel="noopener">LinkedIn</a>, <a href="https://bsky.app/profile/elixirconf.bsky.social" target="_blank" rel="noopener">Bluesky</a> and <a href="https://twitter.com/elixirconfeu" target="_blank" rel="noopener">X</a>.</p>
 </div>
 <script>(function(){var e=document.querySelector("#cover .tk-cd");if(!e)return;var d=Math.ceil((Date.UTC(2027,3,22)-Date.now())/864e5);if(d>1)e.textContent=d+" days to go";else if(d===1)e.textContent="Tomorrow!";})();</script>
