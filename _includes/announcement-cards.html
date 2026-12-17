@@ -6,7 +6,7 @@
     <span class="ann-date">{{ a.date | date: "%-d %b %Y" }}</span>
     <h3>{{ a.title }}</h3>
     <p>{{ a.text }}</p>
-    <a class="ann-cta" href="{{ a.link }}" target="_blank" rel="noopener">{{ a.cta }} &rarr;</a>
+    <a class="ann-cta" href="{{ a.link }}"{% unless a.link contains "#waiting" %} target="_blank" rel="noopener"{% endunless %}>{{ a.cta }} &rarr;</a>
 </article>
 {% endfor %}
 </div>

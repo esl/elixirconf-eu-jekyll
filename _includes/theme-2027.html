@@ -23,7 +23,7 @@ body a.btn-outline.btn-orange:hover,body a.btn-outline.btn-blue:hover,body a.btn
 #contact{background:#5a3181!important}
 #video .v26-card,#video .v26-card:hover{border-radius:20px!important;box-shadow:none!important;transform:none!important}
 .ann-grid{gap:24px!important}
-@media (min-width:900px){.ann-grid{grid-template-columns:repeat(3,minmax(0,1fr))!important}}
+@media (min-width:900px){.ann-grid{display:flex!important;flex-wrap:wrap;justify-content:center}.ann-grid>.ann-card{flex:0 1 calc((100% - 48px)/3);box-sizing:border-box}}
 .ann-card{position:relative;overflow:hidden;display:flex!important;flex-direction:column;align-items:flex-start;gap:12px;min-height:250px;padding:28px 28px 32px!important;background:#5a3181!important;color:#fff!important;border:0!important;border-radius:28px!important;box-shadow:none!important;text-align:left}
 .ann-card .ann-date{display:inline-block;padding:4px 12px;border:2px solid #f0cf5a;border-radius:6px;background:none!important;color:#f0cf5a!important;font-family:Montserrat,sans-serif;font-size:14px;font-weight:700}
 .ann-card h3{position:relative;margin:0!important;max-width:16ch;color:#fff!important;font-family:Montserrat,sans-serif!important;font-size:clamp(20px,1.6vw,26px)!important;font-weight:800!important;line-height:1.2!important}
