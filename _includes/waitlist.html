@@ -12,8 +12,8 @@
     <button type="button" class="wl-x" id="wlHide" aria-label="Hide this button">&times;</button>
     {% if include.href %}<a class="wl-btn" href="{{ include.href }}" id="wlOpen">{% else %}<button type="button" class="wl-btn" id="wlOpen" aria-haspopup="dialog" aria-controls="wlDialog">{% endif %}
       {% if wl_theme == "eceu" %}<span class="wl-star" aria-hidden="true">&#10003;</span>{% endif %}
-      {% if wl_theme == "cbe" %}<span class="wl-in"><span class="wl-t">Get Super Early Bird Discount</span><svg class="wl-ar" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15M13 5l7 7-7 7"/></svg></span>
-      {% else %}{% if wl_theme == "mq" %}<i class="wl-k wl-k1"></i><i class="wl-k wl-k2"></i><i class="wl-k wl-k3"></i><i class="wl-k wl-k4"></i>{% endif %}<span class="wl-t">Get Super Early Bird Discount</span><svg class="wl-ar" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15M13 5l7 7-7 7"/></svg>{% endif %}
+      {% if wl_theme == "cbe" %}<span class="wl-in"><span class="wl-t">{% if wl_theme == "eceu" %}Get Super Early Bird Discount{% else %}Join the waiting list{% endif %}</span><svg class="wl-ar" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15M13 5l7 7-7 7"/></svg></span>
+      {% else %}{% if wl_theme == "mq" %}<i class="wl-k wl-k1"></i><i class="wl-k wl-k2"></i><i class="wl-k wl-k3"></i><i class="wl-k wl-k4"></i>{% endif %}<span class="wl-t">{% if wl_theme == "eceu" %}Get Super Early Bird Discount{% else %}Join the waiting list{% endif %}</span><svg class="wl-ar" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15M13 5l7 7-7 7"/></svg>{% endif %}
     {% if include.href %}</a>{% else %}</button>{% endif %}
   </div>
   {% unless include.href %}
