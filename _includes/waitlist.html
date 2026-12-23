@@ -1,0 +1,147 @@
+{% comment %}
+  Waiting list: floating button (bottom right, closable) + popup with the GetResponse form.
+  Usage, in _layouts/default.html right after {% include navigation.html %}:
+    {% include waitlist.html theme="sto"  form_id="..." photo="/assets/images/waitlist-photo.jpg" %}
+  theme: sto | cbe | mq | eceu | ecus
+  Optional: href="#waiting-list"  -> the button scrolls to a page section instead of opening the popup (no popup rendered)
+{% endcomment %}
+{% assign wl_theme = include.theme | default: "sto" %}
+<div class="wl wl-{{ wl_theme }}" id="wlRoot" hidden>
+  <div class="wl-prog" id="wlProg" aria-hidden="true"></div>
+  <div class="wl-fab">
+    <button type="button" class="wl-x" id="wlHide" aria-label="Hide this button">&times;</button>
+    {% if include.href %}<a class="wl-btn" href="{{ include.href }}" id="wlOpen">{% else %}<button type="button" class="wl-btn" id="wlOpen" aria-haspopup="dialog" aria-controls="wlDialog">{% endif %}
+      {% if wl_theme == "eceu" %}<span class="wl-star" aria-hidden="true">&#10003;</span>{% endif %}
+      {% if wl_theme == "cbe" %}<span class="wl-in"><span class="wl-t">Get Super Early Bird Discount</span><svg class="wl-ar" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15M13 5l7 7-7 7"/></svg></span>
+      {% else %}{% if wl_theme == "mq" %}<i class="wl-k wl-k1"></i><i class="wl-k wl-k2"></i><i class="wl-k wl-k3"></i><i class="wl-k wl-k4"></i>{% endif %}<span class="wl-t">Get Super Early Bird Discount</span><svg class="wl-ar" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15M13 5l7 7-7 7"/></svg>{% endif %}
+    {% if include.href %}</a>{% else %}</button>{% endif %}
+  </div>
+  {% unless include.href %}
+  <dialog class="wl-dialog" id="wlDialog" aria-labelledby="wlTitle">
+    <div class="wl-card">
+      <div class="wl-ph" {% if include.photo %}style="background-image:url('{{ include.photo | prepend: site.baseurl }}')"{% endif %}>
+        <button type="button" class="wl-close" id="wlClose" aria-label="Close">&times;</button>
+        <i class="wl-lat" aria-hidden="true"></i><i class="wl-arc" aria-hidden="true"></i>
+        <svg class="wl-sk" viewBox="0 0 600 70" preserveAspectRatio="none" aria-hidden="true"><path d="M0 70V40h30V24h24v16h20V10h26v30h24V28h30v14h22V16h30v26h26V6h24v36h28V24h30v18h20V12h26v30h30V32h24v14h24V30h30v40Z"/></svg>
+      </div>
+      <div class="wl-body">
+        <div class="wl-kk">Get Super Early Bird Discount</div>
+        <h2 class="wl-title" id="wlTitle">Join the <span>waiting list</span></h2>
+        <p class="wl-text">Be the first to hear about tickets, early bird prices and the programme.</p>
+        <div class="wl-form" id="wlForm" data-form-id="{{ include.form_id }}"></div>
+      </div>
+    </div>
+  </dialog>
+  {% endunless %}
+</div>
+
+<style>
+.wl{--a:#4dba12;--at:#031004;font-family:Montserrat,system-ui,sans-serif}
+.wl[hidden]{display:none}
+.wl *{box-sizing:border-box}
+.wl-fab{position:fixed;right:20px;bottom:20px;z-index:10000}
+.wl-x{position:absolute;top:-11px;right:-11px;z-index:3;width:28px;height:28px;padding:0;border:0;border-radius:50%;background:#fff;color:#111;font:700 19px/1 Montserrat,sans-serif;cursor:pointer;box-shadow:0 2px 10px rgba(0,0,0,.45)}
+.wl-btn{display:flex;align-items:center;gap:14px;border:0;cursor:pointer;font-family:inherit;color:inherit;text-align:left;text-decoration:none}
+.wl-t{font-weight:800;white-space:nowrap}
+.wl-ar{width:1.35em;height:1.35em;flex:none;fill:none;stroke:currentColor;stroke-width:3;stroke-linecap:square}
+.wl-btn:focus-visible,.wl-x:focus-visible,.wl-close:focus-visible{outline:3px solid #ffd400;outline-offset:3px}
+@media (max-width:600px){.wl-fab{right:12px;bottom:12px}.wl-t{font-size:14px!important;letter-spacing:.04em!important}}
+@media (min-width:2200px){.wl-fab{zoom:1.35}}
+.wl-prog{position:fixed;left:0;top:0;height:4px;width:0;z-index:10001;background:var(--a);pointer-events:none}
+.wl-sto{--a:#4dba12}.wl-cbe{--a:#e32dfd}.wl-mq{--a:#c8a465}.wl-eceu{--a:#f1cf5a}.wl-ecus{--a:#e94d8b}
+.wl-btn{transition:transform .15s ease-out;will-change:transform}
+/* ---- Stockholm: facet ---- */
+.wl-sto .wl-btn{height:58px;padding:0 20px 0 22px;font-size:15px;color:#031004;background:linear-gradient(115deg,#6fe03a 0%,#4dba12 45%,#3a9a0b 46%,#4dba12 70%,#7be845 100%);clip-path:polygon(0 0,calc(100% - 17px) 0,100% 17px,100% 100%,17px 100%,0 calc(100% - 17px));filter:drop-shadow(0 8px 14px rgba(0,0,0,.4))}
+/* ---- CBE: gradient frame ---- */
+.wl-cbe .wl-btn{padding:3px;border-radius:12px;background:linear-gradient(45deg,#0074a9,#e32dfd,#3fe8a6,#e32dfd);background-size:300% 300%;animation:wlpan 9s linear infinite;box-shadow:0 10px 26px rgba(0,0,0,.5)}
+.wl-cbe .wl-in{display:flex;align-items:center;gap:14px;background:#000101;color:#fff;border-radius:9px;padding:0 18px;height:50px;font-size:15px}.wl-cbe .wl-ar{color:#e32dfd}
+@keyframes wlpan{0%{background-position:0 50%}100%{background-position:300% 50%}}
+@media (prefers-reduced-motion:reduce){.wl-cbe .wl-btn{animation:none}}
+/* ---- MQ Summit: glass outline with corner marks ---- */
+.wl-mq .wl-btn{position:relative;height:58px;padding:0 22px;color:#fff;background:rgba(29,23,34,.82);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);border:1.5px solid #c8a465;border-radius:8px;box-shadow:0 0 26px rgba(200,164,101,.35),0 10px 24px rgba(0,0,0,.45)}
+.wl-mq .wl-t{text-transform:uppercase;letter-spacing:.17em;font-size:12px;font-weight:600}.wl-mq .wl-ar{color:#c8a465}
+.wl-mq .wl-k{position:absolute;width:9px;height:9px;border:3px solid #c8a465}.wl-k1{left:-5px;top:-5px;border-right:0!important;border-bottom:0!important}.wl-k2{right:-5px;top:-5px;border-left:0!important;border-bottom:0!important}.wl-k3{left:-5px;bottom:-5px;border-right:0!important;border-top:0!important}.wl-k4{right:-5px;bottom:-5px;border-left:0!important;border-top:0!important}
+/* ---- ElixirConf EU: bubble with badge ---- */
+.wl-eceu .wl-fab{filter:drop-shadow(0 6px 0 rgba(0,0,0,.22))}
+.wl-eceu .wl-btn{position:relative;gap:12px;padding:13px 22px 13px 14px;background:#e84f8b;color:#fff;border-radius:26px 26px 26px 6px;font-size:15px}
+.wl-eceu .wl-btn:after{content:"";position:absolute;left:16px;bottom:-12px;border-right:20px solid transparent;border-top:14px solid #e84f8b}
+.wl-star{flex:none;width:50px;height:50px;display:grid;place-items:center;background:#80d2d2;color:#3a0f66;font-weight:800;font-size:22px;clip-path:polygon(50% 0,61% 12%,76% 7%,80% 23%,95% 27%,91% 43%,100% 55%,88% 66%,90% 82%,74% 85%,67% 100%,52% 92%,37% 100%,29% 85%,13% 82%,15% 66%,2% 55%,10% 43%,5% 27%,20% 23%,24% 7%,39% 12%)}
+/* ---- ElixirConf US: skyline ---- */
+.wl-ecus .wl-btn{height:62px;padding:12px 20px 0 22px;font-size:15px;color:#fff;background:#e94d8b;clip-path:polygon(0 12px,14% 12px,14% 4px,26% 4px,26% 0,40% 0,40% 10px,54% 10px,54% 3px,70% 3px,70% 11px,86% 11px,86% 0,100% 0,100% 100%,0 100%);filter:drop-shadow(0 8px 14px rgba(0,0,0,.4))}
+/* ---- popup (shared) ---- */
+.wl-dialog{border:0;padding:0;background:transparent;color:inherit;width:min(440px,calc(100vw - 24px));max-height:calc(100dvh - 24px);overflow:visible}
+.wl-dialog::backdrop{background:rgba(0,0,0,.72)}
+.wl-card{position:relative;overflow:hidden;max-height:calc(100dvh - 24px);overflow-y:auto;box-shadow:0 24px 60px rgba(0,0,0,.55)}
+.wl-ph{position:relative;height:200px;background-size:cover;background-position:40% 35%;background-color:#111}
+.wl-close{position:absolute;top:12px;right:12px;z-index:6;width:38px;height:38px;padding:0;border-radius:50%;cursor:pointer;font:400 22px/1 Montserrat,sans-serif;display:grid;place-items:center}
+.wl-body{position:relative;padding:6px 28px 28px;text-align:left}
+.wl-kk{font-size:11px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;margin-bottom:8px}
+.wl-title{margin:0 0 8px;font-size:28px;font-weight:800;line-height:1.1;text-transform:none;letter-spacing:0}
+.wl-text{margin:0 0 16px;font-size:15px;line-height:1.5;text-transform:none;letter-spacing:0}
+.wl-form getresponse-form{display:block}
+.wl-lat,.wl-arc,.wl-sk{display:none}
+/* popup: Stockholm */
+.wl-sto .wl-card{background:#04100c;color:#fff;clip-path:polygon(0 0,calc(100% - 28px) 0,100% 28px,100% 100%,0 100%)}
+.wl-sto .wl-ph:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(4,16,12,.15),#04100c)}
+.wl-sto .wl-close{background:rgba(4,16,12,.75);border:0;color:#fff;border-radius:0;right:34px}
+.wl-sto .wl-kk{color:#4dba12}.wl-sto .wl-title span{color:#4dba12}.wl-sto .wl-text{opacity:.85}
+@media (prefers-color-scheme:light){.wl-sto .wl-card{background:#fff;color:#04100c}.wl-sto .wl-ph:after{background:linear-gradient(180deg,transparent 50%,#fff)}.wl-sto .wl-kk{color:#2e7a0a}.wl-sto .wl-title span{color:#2e7a0a}}
+/* popup: CBE */
+.wl-cbe .wl-card{background:#000101;color:#fff;border:1px solid #3a3354;border-radius:10px}
+.wl-cbe .wl-ph:before{content:"";position:absolute;inset:0;background:rgba(0,1,1,.55)}
+.wl-cbe .wl-ph:after{content:"";position:absolute;inset:0;background:linear-gradient(110deg,transparent 50%,rgba(115,60,230,.8) 50%,rgba(227,45,253,.9));clip-path:polygon(56% 0,100% 0,100% 100%,32% 100%)}
+.wl-cbe .wl-lat{display:block;position:absolute;inset:0;z-index:1;opacity:.12;background:linear-gradient(45deg,transparent 48.5%,#fff 49.5% 50.5%,transparent 51.5%),linear-gradient(-45deg,transparent 48.5%,#fff 49.5% 50.5%,transparent 51.5%),linear-gradient(90deg,transparent 48.5%,#fff 49.5% 50.5%,transparent 51.5%);background-size:48px 48px}
+.wl-cbe .wl-close{background:rgba(0,1,1,.7);border:1px solid #fff;color:#fff}
+.wl-cbe .wl-body{padding-top:22px}.wl-cbe .wl-kk{font:500 12px 'Roboto Mono',monospace;letter-spacing:.14em;color:#e32dfd}
+.wl-cbe .wl-title{font-weight:600;letter-spacing:.1em;text-transform:uppercase;font-size:25px}.wl-cbe .wl-title span{color:inherit}
+.wl-cbe .wl-title:after{content:"";display:block;width:80px;height:5px;margin:14px 0 6px;background:linear-gradient(90deg,#0074a9 50%,#e32dfd 50%)}
+.wl-cbe .wl-text{font-family:Lato,sans-serif;font-size:16px;color:#d8d6e0}
+/* popup: MQ */
+.wl-mq .wl-card{background:#1d1722;color:#fff;border:2px solid #735abf;border-radius:22px}
+.wl-mq .wl-ph:before{content:"";position:absolute;inset:0;background:linear-gradient(135deg,rgba(115,90,191,.75),rgba(49,18,65,.85) 60%,rgba(122,188,237,.4));mix-blend-mode:multiply}
+.wl-mq .wl-ph:after{content:"";position:absolute;left:0;right:0;bottom:0;height:70px;background:linear-gradient(180deg,transparent,#1d1722)}
+.wl-mq .wl-arc{display:block;position:absolute;right:-50px;top:-70px;width:190px;height:190px;border-radius:50%;border:26px solid #7abced;z-index:1}
+.wl-mq .wl-close{background:#1d1722;border:2px solid #c8a465;color:#c8a465}
+.wl-mq .wl-body{margin-top:-14px}.wl-mq .wl-kk{font:500 12px 'Roboto Mono',monospace;letter-spacing:.14em;color:#c8a465}
+.wl-mq .wl-title{text-transform:uppercase;letter-spacing:.08em;font-size:24px}.wl-mq .wl-title span{color:inherit}
+.wl-mq .wl-text{font-family:Lato,sans-serif;font-size:16px;color:#e0d7f2}
+/* popup: ECUS (station, no stripes) */
+.wl-ecus .wl-card{background:#fff;color:#201042;border-radius:6px}
+.wl-ecus .wl-ph:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 55%,rgba(255,255,255,.95))}
+.wl-ecus .wl-sk{display:block;position:absolute;left:0;right:0;bottom:-1px;width:100%;height:70px;fill:#fff;z-index:2}
+.wl-ecus .wl-close{background:#201042;border:0;color:#fff}
+.wl-ecus .wl-kk{color:#c0306f}.wl-ecus .wl-title span{color:#e94d8b}.wl-ecus .wl-text{color:#5a4a76}
+</style>
+
+<script>
+(function () {
+  var root = document.getElementById('wlRoot'); if (!root) return;
+  try { if (sessionStorage.getItem('wlHidden') === '1') return; } catch (e) {}
+  root.hidden = false;
+  var prog = document.getElementById('wlProg'), de = document.documentElement;
+  function onScroll() { var h = de.scrollHeight - de.clientHeight; prog.style.width = (h > 0 ? de.scrollTop / h * 100 : 0) + '%'; }
+  window.addEventListener('scroll', onScroll, { passive: true }); onScroll();
+  var btn = document.getElementById('wlOpen');
+  var still = window.matchMedia('(prefers-reduced-motion: reduce)').matches || !window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+  if (!still) {
+    document.addEventListener('mousemove', function (e) {
+      var r = btn.getBoundingClientRect(), dx = e.clientX - (r.left + r.width / 2), dy = e.clientY - (r.top + r.height / 2), d = Math.hypot(dx, dy);
+      btn.style.transform = d < 180 ? 'translate(' + dx * (1 - d / 180) * .35 + 'px,' + dy * (1 - d / 180) * .35 + 'px)' : '';
+    });
+  }
+  var open = document.getElementById('wlOpen'), dlg = document.getElementById('wlDialog'), box = document.getElementById('wlForm'), loaded = false;
+  document.getElementById('wlHide').addEventListener('click', function () { root.hidden = true; try { sessionStorage.setItem('wlHidden', '1'); } catch (e) {} });
+  if (!dlg) return;
+  function show() {
+    if (!loaded) { var f = document.createElement('getresponse-form'); f.setAttribute('form-id', box.dataset.formId); f.setAttribute('e', '0'); box.appendChild(f); loaded = true; }
+    if (dlg.showModal) dlg.showModal(); else dlg.setAttribute('open', '');
+    document.documentElement.style.overflow = 'hidden';
+  }
+  function hide() { if (dlg.close) dlg.close(); else dlg.removeAttribute('open'); }
+  dlg.addEventListener('close', function () { document.documentElement.style.overflow = ''; });
+  open.addEventListener('click', show);
+  document.getElementById('wlClose').addEventListener('click', hide);
+  dlg.addEventListener('click', function (e) { if (e.target === dlg) hide(); });
+  if (location.hash === '#waiting-list-popup') show();
+})();
+</script>

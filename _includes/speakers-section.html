@@ -1,0 +1,85 @@
+{% comment %}
+  SPEAKERS + KEYNOTES SECTION (new design, with search). READY, NOT ACTIVE: not included on any page.
+  Data comes from the same sources as the old sections: _data/keynote-list.yml and _data/speaker-list.yml
+  (lists of _participants/*.md), talk titles from site.keynotes / site.talks.
+  To go live (ONLY after explicit approval) add to index.html:
+      {% include speakers-section.html theme="eceu" %}
+  theme: sto | cbe | mq | eceu | ecus. Renders nothing when both lists are empty.
+{% endcomment %}
+{% assign ss_keys = site.data.keynote-list.keynotes %}
+{% assign ss_spk = site.data.speaker-list.speakers %}
+{% if ss_keys.size > 0 or ss_spk.size > 0 %}
+{% assign ss_theme = include.theme | default: "eceu" %}
+<div class="ss ss-{{ ss_theme }}" id="speakers-new">
+  {% if ss_keys.size > 0 %}
+  <section class="ss-sec ss-a" id="keynotes-new">
+    <h2>Keynotes</h2><hr>
+    <div class="ss-row">
+      {% for item in ss_keys %}{% assign p = site.participants | where_exp: "x", "item == x.path" | first %}{% if p %}
+      <div class="ss-p ss-k" data-q="{{ p.name | append: ' ' | append: p.tagline | downcase }}">
+        <a class="ss-head" href="{{ p.url | relative_url }}"><span class="ss-ph"><img loading="lazy" src="{{ p.pic_url | relative_url }}" alt="{{ p.name }}"><i>+</i></span><h4>{{ p.name }}</h4><p class="ss-role">{{ p.tagline }}</p></a>
+        {% for k in site.keynotes %}{% if k.speakers contains p.path %}<a class="ss-talk" href="{{ k.url | relative_url }}">{{ k.title }}</a>{% endif %}{% endfor %}
+      </div>
+      {% endif %}{% endfor %}
+    </div>
+  </section>
+  {% endif %}
+  {% if ss_spk.size > 0 %}
+  <section class="ss-sec ss-b" id="speakers-list-new">
+    <h2>Speakers</h2><hr>
+    <div class="ss-search" id="ssSearch">
+      <button type="button" class="ss-lupe" id="ssLupe" aria-label="Search speakers"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6"/><path d="M16 16l5 5"/></svg></button>
+      <input type="search" id="ssInput" placeholder="Search speakers or talks" aria-label="Search speakers or talks">
+    </div>
+    <div class="ss-row" id="ssRow">
+      {% for item in ss_spk %}{% assign p = site.participants | where_exp: "x", "item == x.path" | first %}{% if p %}
+      {% capture ss_titles %}{% for t in site.talks %}{% if t.speakers contains p.path %}{{ t.title }} {% endif %}{% endfor %}{% endcapture %}
+      <div class="ss-p ss-s" data-q="{{ p.name | append: ' ' | append: p.tagline | append: ' ' | append: ss_titles | downcase }}">
+        <a class="ss-head" href="{{ p.url | relative_url }}"><span class="ss-ph"><img loading="lazy" src="{{ p.pic_url | relative_url }}" alt="{{ p.name }}"><i>+</i></span><h4>{{ p.name }}</h4><p class="ss-role">{{ p.tagline }}</p></a>
+        {% for t in site.talks %}{% if t.speakers contains p.path %}<a class="ss-talk" href="{{ t.url | relative_url }}">{{ t.title }}</a>{% endif %}{% endfor %}
+      </div>
+      {% endif %}{% endfor %}
+    </div>
+    <p class="ss-none" id="ssNone" hidden>No speakers match your search.</p>
+  </section>
+  {% endif %}
+</div>
+<style>
+.ss{--a:#5a3181;--b:#7841ae;--ring:#80d2d2;--hi:#f0cf5a;--fg:#fff;--mut:#e3d6f5;--c:rgba(255,255,255,.12);font-family:Montserrat,sans-serif;color:var(--fg)}
+.ss-sto{--a:#04100c;--b:#0a1c14;--ring:#4dba12;--hi:#4dba12;--mut:#cfe0d4}
+.ss-cbe{--a:#000101;--b:#0d0a14;--ring:#e32dfd;--hi:#e32dfd;--mut:#d8d6e0}
+.ss-mq{--a:#1d1722;--b:#2b2233;--ring:#c8a465;--hi:#c8a465;--mut:#e0d7f2}
+.ss-ecus{--a:#201042;--b:#2f1c5a;--ring:#e94d8b;--hi:#e94d8b;--mut:#d9cff0}
+.ss *{box-sizing:border-box}
+.ss-sec{padding:3.5em 20px 4em;text-align:center}.ss-a{background:var(--a)}.ss-b{background:var(--b)}
+.ss-sec h2{margin:0;font-size:clamp(30px,3.4vw,44px);font-weight:800;text-transform:uppercase}
+.ss-sec hr{width:84px;height:5px;border:0;background:var(--hi);margin:16px auto 8px;border-radius:3px}
+.ss-row{display:flex;flex-wrap:wrap;justify-content:center;gap:44px 36px;max-width:1180px;margin:42px auto 0}
+.ss-p{width:210px;display:flex;flex-direction:column;align-items:center}.ss-p[hidden]{display:none}.ss-k{width:260px}
+.ss-head{display:block;color:inherit;text-decoration:none}
+.ss-ph{position:relative;display:block;width:170px;height:170px;border-radius:50%;overflow:hidden;margin:0 auto 16px;box-shadow:0 0 0 5px var(--ring)}
+.ss-k .ss-ph{width:210px;height:210px;box-shadow:0 0 0 6px var(--hi)}
+.ss-ph img{width:100%;height:100%;object-fit:cover;display:block}
+.ss-ph i{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-style:normal;font-weight:700;font-size:48px;color:#fff;background:rgba(0,0,0,.45);opacity:0;transition:opacity .15s}
+.ss-head:hover .ss-ph i,.ss-head:focus-visible .ss-ph i{opacity:1}
+.ss-p h4{margin:0;font-size:19px;font-weight:800;line-height:1.25}.ss-k h4{font-size:22px}
+.ss-head:hover h4{color:var(--hi)}
+.ss-role{color:var(--mut);font-size:14px;font-weight:500;line-height:1.4;margin:5px 0 12px}
+.ss-talk{display:block;color:var(--hi);font-weight:700;font-size:15px;line-height:1.4;text-decoration:none;margin-bottom:6px}.ss-k .ss-talk{font-size:17px}
+.ss-talk:hover{color:#fff;text-decoration:underline;text-underline-offset:4px}
+.ss-search{display:flex;align-items:center;height:46px;width:46px;margin:22px auto 0;border-radius:999px;background:var(--c);overflow:hidden;transition:width .4s cubic-bezier(.3,1,.4,1)}
+.ss-search.open,.ss-search:focus-within{width:min(100%,440px)}
+.ss-lupe{flex:none;width:46px;height:46px;border:0;background:none;color:inherit;cursor:pointer;display:grid;place-items:center}
+.ss-lupe svg{width:20px;height:20px;stroke:currentColor;fill:none;stroke-width:2}
+.ss-search input{flex:1;min-width:0;background:none;border:0;outline:0;color:inherit;font:500 15px Montserrat,sans-serif;padding-right:16px}
+.ss-search input::placeholder{color:var(--mut)}
+.ss-none{margin-top:30px;color:var(--mut)}
+.ss-lupe:focus-visible,.ss-head:focus-visible,.ss-talk:focus-visible{outline:3px solid var(--hi);outline-offset:3px}
+@media (prefers-reduced-motion:reduce){.ss-search,.ss-ph i{transition:none}}
+</style>
+<script>
+(function(){var s=document.getElementById('ssSearch');if(!s)return;var i=document.getElementById('ssInput'),cards=[].slice.call(document.querySelectorAll('#ssRow .ss-s')),none=document.getElementById('ssNone');
+document.getElementById('ssLupe').addEventListener('click',function(){s.classList.toggle('open');i.focus()});
+i.addEventListener('input',function(){var q=i.value.toLowerCase().trim(),n=0;cards.forEach(function(c){var m=c.dataset.q.indexOf(q)>-1;c.hidden=!m;if(m)n++});none.hidden=n>0})})();
+</script>
+{% endif %}
