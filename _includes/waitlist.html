@@ -27,7 +27,7 @@
       <div class="wl-body">
         <div class="wl-kk">Get Super Early Bird Discount</div>
         <h2 class="wl-title" id="wlTitle">Join the <span>waiting list</span></h2>
-        <p class="wl-text">Be the first to hear about tickets, early bird prices and the programme.</p>
+        <p class="wl-text">Joining this list will grant you exclusive access to the Super Early Bird discount once it becomes available. Sign up and stay tuned for further information.</p>
         <div class="wl-form" id="wlForm" data-form-id="{{ include.form_id }}"></div>
       </div>
     </div>
@@ -89,7 +89,7 @@
 .wl-body{position:relative;padding:6px 28px 28px;text-align:left}
 .wl-kk{font-size:11px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;margin-bottom:8px}
 .wl-title{margin:0 0 8px;font-size:28px;font-weight:800;line-height:1.1;text-transform:none;letter-spacing:0}
-.wl-text{margin:0 0 16px;font-size:15px;line-height:1.5;text-transform:none;letter-spacing:0}
+.wl .wl-text{margin:0 0 16px;font-size:15px;line-height:1.5;text-transform:none;letter-spacing:0}
 .wl-form{background:#fff;color:#1a1a1a;border-radius:8px;padding:10px 12px;color-scheme:light}
 .wl-sto .wl-form{border-radius:0}.wl-cbe .wl-form{border-radius:10px}.wl-mq .wl-form{border-radius:14px}.wl-ecus .wl-form{border-radius:6px}
 .wl-form getresponse-form{display:block}
@@ -98,8 +98,8 @@
 .wl-sto .wl-card{background:#04100c;color:#fff;clip-path:polygon(0 0,calc(100% - 28px) 0,100% 28px,100% 100%,0 100%)}
 .wl-sto .wl-ph:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(4,16,12,.15),#04100c)}
 .wl-sto .wl-close{background:rgba(4,16,12,.75);border:0;color:#fff;border-radius:0;right:34px}
-.wl-sto .wl-kk{color:#4dba12}.wl-sto .wl-title span{color:#4dba12}.wl-sto .wl-text{opacity:.85}
-@media (prefers-color-scheme:light){.wl-sto .wl-card{background:#fff;color:#04100c}.wl-sto .wl-ph:after{background:linear-gradient(180deg,transparent 50%,#fff)}.wl-sto .wl-kk{color:#2e7a0a}.wl-sto .wl-title span{color:#2e7a0a}}
+.wl-sto .wl-kk{color:#4dba12}.wl-sto .wl-title span{color:#4dba12}.wl-sto .wl-text{color:#cfe0d4!important}
+@media (prefers-color-scheme:light){.wl-sto .wl-card{background:#fff;color:#04100c}.wl-sto .wl-ph:after{background:linear-gradient(180deg,transparent 50%,#fff)}.wl-sto .wl-kk{color:#2e7a0a}.wl-sto .wl-title span{color:#2e7a0a}.wl-sto .wl-text{color:#3a3a3a!important}}
 /* popup: CBE */
 .wl-cbe .wl-card{background:#000101;color:#fff;border:1px solid #3a3354;border-radius:10px}
 .wl-cbe .wl-ph:before{content:"";position:absolute;inset:0;background:rgba(0,1,1,.55)}
@@ -109,7 +109,7 @@
 .wl-cbe .wl-body{padding-top:22px}.wl-cbe .wl-kk{font:500 12px 'Roboto Mono',monospace;letter-spacing:.14em;color:#e32dfd}
 .wl-cbe .wl-title{font-weight:600;letter-spacing:.1em;text-transform:uppercase;font-size:25px}.wl-cbe .wl-title span{color:inherit}
 .wl-cbe .wl-title:after{content:"";display:block;width:80px;height:5px;margin:14px 0 6px;background:linear-gradient(90deg,#0074a9 50%,#e32dfd 50%)}
-.wl-cbe .wl-text{font-family:Lato,sans-serif;font-size:16px;color:#d8d6e0}
+.wl-cbe .wl-text{font-family:Lato,sans-serif;font-size:16px;color:#d8d6e0!important}
 /* popup: MQ */
 .wl-mq .wl-card{background:#1d1722;color:#fff;border:2px solid #735abf;border-radius:22px}
 .wl-mq .wl-ph:before{content:"";position:absolute;inset:0;background:linear-gradient(135deg,rgba(115,90,191,.75),rgba(49,18,65,.85) 60%,rgba(122,188,237,.4));mix-blend-mode:multiply}
@@ -118,13 +118,13 @@
 .wl-mq .wl-close{background:#1d1722;border:2px solid #c8a465;color:#c8a465}
 .wl-mq .wl-body{margin-top:-14px}.wl-mq .wl-kk{font:500 12px 'Roboto Mono',monospace;letter-spacing:.14em;color:#c8a465}
 .wl-mq .wl-title{text-transform:uppercase;letter-spacing:.08em;font-size:24px}.wl-mq .wl-title span{color:inherit}
-.wl-mq .wl-text{font-family:Lato,sans-serif;font-size:16px;color:#e0d7f2}
+.wl-mq .wl-text{font-family:Lato,sans-serif;font-size:16px;color:#e0d7f2!important}
 /* popup: ECUS (station, no stripes) */
 .wl-ecus .wl-card{background:#fff;color:#201042;border-radius:6px}
 .wl-ecus .wl-ph:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 55%,rgba(255,255,255,.95))}
 .wl-ecus .wl-sk{display:block;position:absolute;left:0;right:0;bottom:-1px;width:100%;height:70px;fill:#fff;z-index:2}
 .wl-ecus .wl-close{background:#201042;border:0;color:#fff}
-.wl-ecus .wl-kk{color:#c0306f}.wl-ecus .wl-title span{color:#e94d8b}.wl-ecus .wl-text{color:#5a4a76}
+.wl-ecus .wl-kk{color:#c0306f}.wl-ecus .wl-title span{color:#e94d8b}.wl-ecus .wl-text{color:#5a4a76!important}
 </style>
 
 <script>
