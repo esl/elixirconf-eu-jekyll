@@ -46,17 +46,29 @@
 .wl-ar{width:1.35em;height:1.35em;flex:none;fill:none;stroke:currentColor;stroke-width:3;stroke-linecap:square}
 .wl-btn:focus-visible,.wl-x:focus-visible,.wl-close:focus-visible{outline:3px solid #ffd400;outline-offset:3px}
 @media (max-width:600px){.wl-fab{right:12px;bottom:12px}.wl-t{font-size:14px!important;letter-spacing:.04em!important}}
+@media (max-width:420px){.wl-t{white-space:normal!important;line-height:1.2;max-width:170px}.wl-btn{gap:10px}}
 @media (min-width:2200px){.wl-fab{zoom:1.35}}
 .wl-prog{position:fixed;left:0;top:0;height:4px;width:0;z-index:10001;background:var(--a);pointer-events:none}
 .wl-sto{--a:#4dba12}.wl-cbe{--a:#e32dfd}.wl-mq{--a:#c8a465}.wl-eceu{--a:#f1cf5a}.wl-ecus{--a:#e94d8b}
-.wl-btn{transition:transform .15s ease-out;will-change:transform}
+/* subtle ripple waves behind the button */
+@keyframes wlwave{0%{transform:scale(1);opacity:.38}70%,100%{transform:scale(1.14,1.4);opacity:0}}
+.wl-fab:before,.wl-fab:after{content:"";position:absolute;inset:0;z-index:0;pointer-events:none;background:var(--ag);animation:wlwave 3.8s ease-out infinite}
+.wl-fab:after{animation-delay:1.9s}
+.wl-btn{position:relative;z-index:1}
+.wl-sto{--ag:#4dba12}.wl-cbe{--ag:#e32dfd}.wl-mq{--ag:#c8a465}.wl-eceu{--ag:#f1cf5a}.wl-ecus{--ag:#e94d8b}
+.wl-sto .wl-fab:before,.wl-sto .wl-fab:after{clip-path:polygon(0 0,calc(100% - 17px) 0,100% 17px,100% 100%,17px 100%,0 calc(100% - 17px))}
+.wl-ecus .wl-fab:before,.wl-ecus .wl-fab:after{clip-path:polygon(0 12px,14% 12px,14% 4px,26% 4px,26% 0,40% 0,40% 10px,54% 10px,54% 3px,70% 3px,70% 11px,86% 11px,86% 0,100% 0,100% 100%,0 100%)}
+.wl-cbe .wl-fab:before,.wl-cbe .wl-fab:after{border-radius:12px}
+.wl-mq .wl-fab:before,.wl-mq .wl-fab:after{border-radius:8px}
+.wl-eceu .wl-fab:before,.wl-eceu .wl-fab:after{border-radius:26px 26px 26px 6px}
+.wl-fab:hover:before,.wl-fab:hover:after{animation-play-state:paused}
+@media (prefers-reduced-motion:reduce){.wl-fab:before,.wl-fab:after{animation:none;display:none}}
 /* ---- Stockholm: facet ---- */
 .wl-sto .wl-btn{height:58px;padding:0 20px 0 22px;font-size:15px;color:#031004;background:linear-gradient(115deg,#6fe03a 0%,#4dba12 45%,#3a9a0b 46%,#4dba12 70%,#7be845 100%);clip-path:polygon(0 0,calc(100% - 17px) 0,100% 17px,100% 100%,17px 100%,0 calc(100% - 17px));filter:drop-shadow(0 8px 14px rgba(0,0,0,.4))}
 /* ---- CBE: gradient frame ---- */
-.wl-cbe .wl-btn{padding:3px;border-radius:12px;background:linear-gradient(45deg,#0074a9,#e32dfd,#3fe8a6,#e32dfd);background-size:300% 300%;animation:wlpan 9s linear infinite;box-shadow:0 10px 26px rgba(0,0,0,.5)}
+.wl-cbe .wl-btn{padding:3px;border-radius:12px;background:linear-gradient(45deg,#0074a9,#e32dfd,#3fe8a6,#e32dfd);background-size:300% 300%;box-shadow:0 10px 26px rgba(0,0,0,.5)}
 .wl-cbe .wl-in{display:flex;align-items:center;gap:14px;background:#000101;color:#fff;border-radius:9px;padding:0 18px;height:50px;font-size:15px}.wl-cbe .wl-ar{color:#e32dfd}
 @keyframes wlpan{0%{background-position:0 50%}100%{background-position:300% 50%}}
-@media (prefers-reduced-motion:reduce){.wl-cbe .wl-btn{animation:none}}
 /* ---- MQ Summit: glass outline with corner marks ---- */
 .wl-mq .wl-btn{position:relative;height:58px;padding:0 22px;color:#fff;background:rgba(29,23,34,.82);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);border:1.5px solid #c8a465;border-radius:8px;box-shadow:0 0 26px rgba(200,164,101,.35),0 10px 24px rgba(0,0,0,.45)}
 .wl-mq .wl-t{text-transform:uppercase;letter-spacing:.17em;font-size:12px;font-weight:600}.wl-mq .wl-ar{color:#c8a465}
@@ -71,7 +83,7 @@
 /* ---- popup (shared) ---- */
 .wl-dialog{border:0;padding:0;background:transparent;color:inherit;width:min(440px,calc(100vw - 24px));max-height:calc(100dvh - 24px);overflow:visible}
 .wl-dialog::backdrop{background:rgba(0,0,0,.72)}
-.wl-card{position:relative;overflow:hidden;max-height:calc(100dvh - 24px);overflow-y:auto;box-shadow:0 24px 60px rgba(0,0,0,.55)}
+.wl-card{position:relative;overflow-x:hidden;max-height:calc(100dvh - 24px);overflow-y:auto;box-shadow:0 24px 60px rgba(0,0,0,.55)}
 .wl-ph{position:relative;height:200px;background-size:cover;background-position:40% 35%;background-color:#111}
 .wl-close{position:absolute;top:12px;right:12px;z-index:6;width:38px;height:38px;padding:0;border-radius:50%;cursor:pointer;font:400 22px/1 Montserrat,sans-serif;display:grid;place-items:center}
 .wl-body{position:relative;padding:6px 28px 28px;text-align:left}
@@ -121,14 +133,6 @@
   var prog = document.getElementById('wlProg'), de = document.documentElement;
   function onScroll() { var h = de.scrollHeight - de.clientHeight; prog.style.width = (h > 0 ? de.scrollTop / h * 100 : 0) + '%'; }
   window.addEventListener('scroll', onScroll, { passive: true }); onScroll();
-  var btn = document.getElementById('wlOpen');
-  var still = window.matchMedia('(prefers-reduced-motion: reduce)').matches || !window.matchMedia('(hover: hover) and (pointer: fine)').matches;
-  if (!still) {
-    document.addEventListener('mousemove', function (e) {
-      var r = btn.getBoundingClientRect(), dx = e.clientX - (r.left + r.width / 2), dy = e.clientY - (r.top + r.height / 2), d = Math.hypot(dx, dy);
-      btn.style.transform = d < 180 ? 'translate(' + dx * (1 - d / 180) * .35 + 'px,' + dy * (1 - d / 180) * .35 + 'px)' : '';
-    });
-  }
   var open = document.getElementById('wlOpen'), dlg = document.getElementById('wlDialog'), box = document.getElementById('wlForm'), loaded = false;
   document.getElementById('wlHide').addEventListener('click', function () { root.hidden = true; try { sessionStorage.setItem('wlHidden', '1'); } catch (e) {} });
   if (!dlg) return;
@@ -143,5 +147,15 @@
   document.getElementById('wlClose').addEventListener('click', hide);
   dlg.addEventListener('click', function (e) { if (e.target === dlg) hide(); });
   if (location.hash === '#waiting-list-popup') show();
+  // Auto-open once per visit, a few seconds after load, and never on top of another popup
+  var seen = false; try { seen = sessionStorage.getItem('wlSeen') === '1'; } catch (e) {}
+  if (!seen && !location.hash) {
+    var tries = 0, timer = setInterval(function () {
+      tries++;
+      var other = [].slice.call(document.querySelectorAll('.modal')).some(function (m) { return m.offsetParent !== null || getComputedStyle(m).display !== 'none'; });
+      if (root.hidden || tries > 40) { clearInterval(timer); return; }
+      if (tries >= 4 && !other && !dlg.open) { clearInterval(timer); try { sessionStorage.setItem('wlSeen', '1'); } catch (e) {} show(); }
+    }, 1000);
+  }
 })();
 </script>
